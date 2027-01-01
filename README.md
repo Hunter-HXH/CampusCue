@@ -62,4 +62,4 @@ Database settings are in `config/db.php`. Change them if your setup is different
 I used an AI assistant (Claude) to help plan the design and to help produce code and step-by-step guides. I ran the project on my own computer, tested it, found and fixed errors, and made the design decisions about how classes, roles, joining and messages should work. *[Add specifics: what you typed yourself, what you changed, what you tested, and what you can explain.]*
 
 ## Author
-*[Your name, index number, level and programme.]*
+*[Might Danso, 2425402139, level 300 and  BIT.]*
