@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusCue | Shared class</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page">
+  <header class="topbar"><span class="topbar-brand"><span class="mini-logo" aria-hidden="true"></span> CampusCue</span></header>
+  <main class="form-page"><section class="card wide-card">
+    <h1 id="title">Shared class</h1>
+    <form id="f" novalidate hidden>
+      <label for="name">Your name</label>
+      <input type="text" id="name" maxlength="120">
+      <div id="pw-box" hidden><label for="pw">Class password</label><input type="password" id="pw"></div>
+      <button type="submit" class="btn-primary">View the files</button>
+    </form>
+    <ul class="member-list" id="list"></ul>
+    <p class="form-error" id="err" role="alert" hidden></p>
+  </section></main>
+  <footer class="site-footer">Having a problem? <a href="contact.html">Click here</a></footer>
+  <script src="js/view.js"></script>
+  <script src="js/back.js"></script>
+</body>
+</html>

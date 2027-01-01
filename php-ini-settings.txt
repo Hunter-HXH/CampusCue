@@ -1,0 +1,8 @@
+; Add or change these lines in XAMPP's php.ini
+; (XAMPP control panel > Apache > Config > PHP (php.ini)), then restart Apache.
+file_uploads = On
+upload_max_filesize = 100M
+post_max_size = 110M
+max_execution_time = 300
+max_input_time = 300
+memory_limit = 256M

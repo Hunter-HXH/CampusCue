@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusCue | Create a course class</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page">
+
+  <header class="topbar">
+    <a class="topbar-brand" href="my-spaces.html">
+      <span class="mini-logo" aria-hidden="true"></span>
+      CampusCue
+    </a>
+  </header>
+
+  <main class="form-page">
+    <section class="card wide-card" aria-labelledby="space-title">
+      <h1 id="space-title">Create a course class</h1>
+      <p class="lead">Step 1 of 2: tell us about your class. Next you will add your class list.</p>
+
+      <form id="space-form" novalidate>
+        <label for="display-name">Class name</label>
+        <input type="text" id="display-name" name="display_name" maxlength="120" required
+               placeholder="e.g. IT Level 300 Class">
+        <p class="hint">Pick a name your class will find easy to remember. You will tell them this name.</p>
+
+        <div class="two-col">
+          <div>
+            <label for="course-name">Course name</label>
+            <input type="text" id="course-name" name="course_name" maxlength="160" required
+                   placeholder="e.g. Internet Technologies and Web Design">
+          </div>
+          <div>
+            <label for="course-code">Course code</label>
+            <input type="text" id="course-code" name="course_code" maxlength="30" required
+                   placeholder="e.g. CIIS 371">
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <label for="lecturer">Lecturer</label>
+            <input type="text" id="lecturer" name="lecturer" maxlength="120" required>
+          </div>
+          <div>
+            <label for="semester">Semester</label>
+            <input type="text" id="semester" name="semester" maxlength="40" required
+                   placeholder="e.g. Semester 1, 2026/2027">
+          </div>
+        </div>
+
+        <label for="description">Short description</label>
+        <textarea id="description" name="description" maxlength="500" rows="3"
+                  placeholder="e.g. Level 300 IT. Slides and notes from the lecturer."></textarea>
+        <p class="hint">Students see this on the join page and at the top of your class.</p>
+
+        <p class="form-error" id="space-error" role="alert" hidden></p>
+
+        <button type="submit" class="btn-primary">Save and add class list</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Having a problem? <a href="contact.html">Click here</a>
+  </footer>
+
+  <script src="js/create-space.js"></script>
+  <script src="js/back.js"></script>
+  <script src="js/logout.js"></script>
+</body>
+</html>

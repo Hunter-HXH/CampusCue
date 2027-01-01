@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusCue | Create your personal class</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page">
+
+  <header class="topbar">
+    <a class="topbar-brand" href="my-spaces.html">
+      <span class="mini-logo" aria-hidden="true"></span>
+      CampusCue
+    </a>
+  </header>
+
+  <main class="form-page">
+    <section class="card wide-card" aria-labelledby="personal-title">
+      <h1 id="personal-title">Create your personal class</h1>
+      <p class="lead">A private place for your own slides, notes and videos. Only you can see it.</p>
+
+      <form id="personal-form" novalidate>
+        <label for="space-name">Class name</label>
+        <input type="text" id="space-name" name="display_name" maxlength="120" required
+               placeholder="e.g. My Level 300 Notes">
+
+        <label for="space-desc">Short description <span class="optional">(optional)</span></label>
+        <textarea id="space-desc" name="description" maxlength="500" rows="3"
+                  placeholder="e.g. Everything for my second semester courses."></textarea>
+
+        <label for="space-password">Password <span class="optional">(optional)</span></label>
+        <input type="password" id="space-password" name="password" autocomplete="new-password" minlength="6">
+        <p class="hint">Leave this blank if you do not want one. If you set one and forget it, you can recover it through your email.</p>
+
+        <div id="confirm-block" hidden>
+          <label for="space-password-confirm">Confirm password</label>
+          <input type="password" id="space-password-confirm" name="password_confirm" autocomplete="new-password">
+        </div>
+
+        <p class="form-error" id="personal-error" role="alert" hidden></p>
+
+        <button type="submit" class="btn-primary">Create my class</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Having a problem? <a href="contact.html">Click here</a>
+  </footer>
+
+  <script src="js/personal-space.js"></script>
+  <script src="js/back.js"></script>
+  <script src="js/logout.js"></script>
+</body>
+</html>

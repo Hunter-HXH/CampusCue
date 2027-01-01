@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusCue | Click here</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page">
+
+  <header class="topbar">
+    <a class="topbar-brand" href="login.html">
+      <span class="mini-logo" aria-hidden="true"></span>
+      CampusCue
+    </a>
+  </header>
+
+  <main class="form-page">
+    <section class="card wide-card" aria-labelledby="contact-title">
+      <h1 id="contact-title">Facing a problem?</h1>
+      <p class="lead">Reach out to the creator of CampusCue. Tell us what went wrong or what you would like improved, and we will look into it.</p>
+
+      <form id="contact-form" novalidate>
+        <div class="two-col">
+          <div>
+            <label for="contact-name">Your name</label>
+            <input type="text" id="contact-name" name="name" maxlength="120" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="contact-email">Your email</label>
+            <input type="email" id="contact-email" name="email" maxlength="190" autocomplete="email" required>
+          </div>
+        </div>
+
+        <label for="issue-type">What is it about?</label>
+        <select id="issue-type" name="issue_type" required>
+          <option value="" disabled selected>Choose one</option>
+          <option value="bug">Something is not working</option>
+          <option value="account">Login or account trouble</option>
+          <option value="suggestion">A suggestion</option>
+          <option value="other">Something else</option>
+        </select>
+
+        <label for="contact-message">Your message</label>
+        <textarea id="contact-message" name="message" maxlength="1500" rows="6" required
+                  placeholder="Describe the problem. If you can, say which page you were on and what you tapped."></textarea>
+
+        <p class="form-error" id="contact-error" role="alert" hidden></p>
+        <p class="form-success" id="contact-success" role="status" hidden></p>
+
+        <button type="submit" class="btn-primary">Send message</button>
+      </form>
+
+      <!-- the creator's email -->
+      <p class="hint center">Or email the creator directly at <a href="mailto:mightd859@gmail.com">mightd859@gmail.com</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Having a problem? <a href="contact.html">Click here</a>
+  </footer>
+
+  <script src="js/back.js"></script>
+  <script src="js/contact.js"></script>
+  <script src="js/logout.js"></script>
+</body>
+</html>

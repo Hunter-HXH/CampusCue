@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusCue | Add your class list</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page">
+
+  <header class="topbar">
+    <a class="topbar-brand" href="my-spaces.html">
+      <span class="mini-logo" aria-hidden="true"></span>
+      CampusCue
+    </a>
+  </header>
+
+  <main class="form-page">
+    <section class="card wide-card" aria-labelledby="list-title">
+      <h1 id="list-title">Add your class list</h1>
+      <p class="lead">Step 2 of 2: only you and your assistant reps can see this list. It is used to check people who ask to join.</p>
+
+      <div class="tabs" role="tablist" aria-label="How to add students">
+        <button type="button" class="tab is-active" role="tab" id="tab-upload"
+                aria-selected="true" aria-controls="panel-upload">Upload a file</button>
+        <button type="button" class="tab" role="tab" id="tab-type"
+                aria-selected="false" aria-controls="panel-type">Type names in</button>
+      </div>
+
+      <!-- Upload panel -->
+      <div id="panel-upload" role="tabpanel" aria-labelledby="tab-upload">
+        <p class="hint">Best for a large class. Use a CSV file with two columns: <strong>name</strong> and <strong>student ID</strong>, one student per row.</p>
+        <label for="list-file">Choose your file</label>
+        <input type="file" id="list-file" accept=".csv,text/csv">
+      </div>
+
+      <!-- Type panel -->
+      <div id="panel-type" role="tabpanel" aria-labelledby="tab-type" hidden>
+        <p class="hint">Best for a small class. Add each student below.</p>
+        <div class="two-col">
+          <div>
+            <label for="student-name">Student name</label>
+            <input type="text" id="student-name" maxlength="120" autocomplete="off">
+          </div>
+          <div>
+            <label for="student-id">Student ID</label>
+            <input type="text" id="student-id" maxlength="40" autocomplete="off">
+          </div>
+        </div>
+        <button type="button" class="btn-secondary" id="add-student">Add student</button>
+      </div>
+
+      <p class="form-error" id="list-error" role="alert" hidden></p>
+
+      <div class="list-head">
+        <h2>Your class</h2>
+        <span class="count" id="student-count" aria-live="polite">0 students</span>
+      </div>
+      <label for="search-box">Search</label>
+      <input type="search" id="search-box" autocomplete="off">
+      <p class="empty" id="search-none" hidden>No one matches that search.</p>
+      <ul class="student-list" id="student-list"></ul>
+      <p class="empty" id="empty-note">No students added yet.</p>
+
+      <button type="button" class="btn-primary" id="finish-btn">Finish and create class</button>
+      <p class="hint center">You can add or remove students any time later.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Having a problem? <a href="contact.html">Click here</a>
+  </footer>
+
+  <script src="js/class-list.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/back.js"></script>
+  <script src="js/logout.js"></script>
+</body>
+</html>

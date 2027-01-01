@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusCue | Upload a file</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page">
+
+  <header class="topbar">
+    <a class="topbar-brand" href="my-spaces.html">
+      <span class="mini-logo" aria-hidden="true"></span>
+      CampusCue
+    </a>
+  </header>
+
+  <main class="form-page">
+    <section class="card wide-card" aria-labelledby="upload-title">
+      <h1 id="upload-title">Upload a file</h1>
+      <p class="lead">Every file needs a title, a week and a type, so nobody has to guess what it belongs to.</p>
+
+      <form id="upload-form" novalidate>
+        <input type="hidden" name="space_id" id="space-id">
+
+        <label for="file">File</label>
+        <input type="file" id="file" name="file" required
+               accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.csv,.txt,.mp4,.webm">
+        <p class="hint">PDF, PowerPoint, Word, Excel, CSV, text, or an MP4 or WebM video. Up to 100 MB.</p>
+
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" maxlength="160" required
+               placeholder="e.g. Introduction to HTML">
+
+        <div class="two-col">
+          <div>
+            <label for="week">Week</label>
+            <select id="week" name="week" required>
+              <option value="" disabled selected>Choose a week</option>
+            </select>
+          </div>
+          <div>
+            <label for="file-type">Type</label>
+            <select id="file-type" name="file_type" required>
+              <option value="" disabled selected>Choose a type</option>
+              <option value="slides">Slides</option>
+              <option value="notes">Notes</option>
+              <option value="video">Video</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="description">Description <span class="optional">(optional)</span></label>
+        <textarea id="description" name="description" maxlength="500" rows="3"
+                  placeholder="e.g. Prof. Brown-Acquaye. Covers headings, links and lists."></textarea>
+
+        <p class="form-error" id="upload-error" role="alert" hidden></p>
+
+        <button type="submit" class="btn-primary">Upload</button>
+        <p class="hint center"><a href="#" id="back-link">Back to the class</a></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Having a problem? <a href="contact.html">Click here</a>
+  </footer>
+
+  <script src="js/upload.js"></script>
+  <script src="js/back.js"></script>
+  <script src="js/logout.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusCue | Log in</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+
+  <!-- Logo intro video: a full-screen layer that plays once, then removes itself -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <video id="intro-video" muted playsinline autoplay preload="auto">
+      <source src="video/intro.mp4" type="video/mp4">
+    </video>
+  </div>
+
+
+
+  <!-- decorative classroom art, hidden from screen readers -->
+  <div class="art" aria-hidden="true">
+    <img class="art-img art-book-1" src="img/notebook.png" alt="">
+    <img class="art-img art-book-2" src="img/books-colour.png" alt="">
+    <img class="art-img art-book-3" src="img/book-open.png" alt="">
+    <img class="art-img art-pencil-1" src="img/pencil.png" alt="">
+    <img class="art-img art-pencil-2" src="img/pen.png" alt="">
+    <span class="chalk chalk-1">E = mc&sup2;</span>
+    <span class="chalk chalk-2">a&sup2; + b&sup2; = c&sup2;</span>
+    <span class="chalk chalk-3">&#10003; Quiz Friday</span>
+  </div>
+
+  <main class="auth-layout">
+    <header class="brand">
+      <div class="logo"><img src="img/logo.png" alt="CampusCue logo"></div>
+      <h1>CampusCue</h1>
+      <p class="tagline">All your course materials in one place.</p>
+    </header>
+
+    <section class="card" aria-labelledby="login-title">
+      <h2 id="login-title">Log in</h2>
+
+      <form id="login-form" novalidate>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+
+        <button type="submit" class="btn-primary">Log in</button>
+      </form>
+
+      <p class="switch">New here? <a href="signup.html">Create an account</a><br>
+        <a href="join-link.html">Have a share link?</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Having a problem? <a href="contact.html">Click here</a>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/intro.js"></script>
+</body>
+</html>

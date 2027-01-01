@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusCue | Join requests</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page">
+
+  <header class="topbar">
+    <a class="topbar-brand" href="my-spaces.html">
+      <span class="mini-logo" aria-hidden="true"></span>
+      CampusCue
+    </a>
+  </header>
+
+  <main class="space-page">
+    <section class="card wide-card requests-card" aria-labelledby="requests-title">
+      <h1 id="requests-title">Join requests</h1>
+      <p class="lead">Green means the name and ID match your class list. Red needs your attention.</p>
+
+      <div class="requests-head">
+        <span class="count" id="requests-count" aria-live="polite"></span>
+        <button type="button" class="btn-primary approve-all" id="approve-all" hidden>Approve all matches</button>
+      </div>
+
+      <p class="form-error" id="requests-error" role="alert" hidden></p>
+      <ul class="request-list" id="request-list"></ul>
+      <p class="empty" id="requests-empty" hidden>No requests are waiting.</p>
+    </section>
+  </main>
+
+  <!-- Pop-up that asks how to let a non-matching person in -->
+  <dialog id="how-dialog" aria-labelledby="how-title">
+    <h2 id="how-title">This person is not on your class list</h2>
+    <p id="how-text"></p>
+    <div class="how-buttons">
+      <button type="button" class="btn-primary" id="how-add">Add to class list and let in</button>
+      <button type="button" class="btn-secondary" id="how-guest">Let in as a guest</button>
+      <button type="button" class="btn-secondary" id="how-cancel">Cancel</button>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    Having a problem? <a href="contact.html">Click here</a>
+  </footer>
+
+  <script src="js/requests.js"></script>
+  <script src="js/back.js"></script>
+  <script src="js/logout.js"></script>
+</body>
+</html>

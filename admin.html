@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusCue | Creator inbox</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page">
+
+  <header class="topbar">
+    <a class="topbar-brand" href="my-spaces.html">
+      <span class="mini-logo" aria-hidden="true"></span>
+      CampusCue
+    </a>
+  </header>
+
+  <main class="space-page">
+    <section class="card wide-card requests-card" aria-labelledby="admin-title">
+      <h1 id="admin-title">Creator inbox</h1>
+      <p class="lead">Problems and suggestions sent from the contact page. Only you can see this.</p>
+
+      <div class="tabs" role="tablist" aria-label="Filter messages">
+        <button type="button" class="tab is-active" data-filter="new" role="tab" aria-selected="true">New</button>
+        <button type="button" class="tab" data-filter="fixed" role="tab" aria-selected="false">Fixed</button>
+        <button type="button" class="tab" data-filter="" role="tab" aria-selected="false">All</button>
+      </div>
+
+      <p class="form-error" id="admin-error" role="alert" hidden></p>
+      <ul class="request-list" id="admin-list"></ul>
+      <p class="empty" id="admin-empty" hidden>Nothing here.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Having a problem? <a href="contact.html">Click here</a>
+  </footer>
+
+  <script src="js/admin.js"></script>
+  <script src="js/back.js"></script>
+  <script src="js/logout.js"></script>
+</body>
+</html>

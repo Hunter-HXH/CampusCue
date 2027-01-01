@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusCue | Manage reps and members</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page">
+
+  <header class="topbar">
+    <a class="topbar-brand" href="my-spaces.html">
+      <span class="mini-logo" aria-hidden="true"></span>
+      CampusCue
+    </a>
+  </header>
+
+  <main class="space-page">
+    <section class="card wide-card" aria-labelledby="members-title">
+      <h1 id="members-title">Members</h1>
+      <p class="lead" id="members-lead"></p>
+      <a class="btn-secondary" id="edit-list-link" href="#" hidden>Edit class list</a>
+
+      <p class="form-error" id="members-error" role="alert" hidden></p>
+      <label for="search-box">Search</label>
+      <input type="search" id="search-box" autocomplete="off">
+      <p class="empty" id="search-none" hidden>No one matches that search.</p>
+      <ul class="member-list" id="member-list"></ul>
+      <p class="empty" id="members-empty" hidden>Nobody has joined yet.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Having a problem? <a href="contact.html">Click here</a>
+  </footer>
+
+  <script src="js/members.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/back.js"></script>
+  <script src="js/logout.js"></script>
+</body>
+</html>

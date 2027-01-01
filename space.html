@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusCue | Class</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page">
+
+  <header class="topbar">
+    <a class="topbar-brand" href="my-spaces.html">
+      <span class="mini-logo" aria-hidden="true"></span>
+      CampusCue
+    </a>
+  </header>
+
+  <main class="space-page">
+
+    <section class="space-banner" aria-live="polite">
+      <p class="role-badge" id="role-badge" hidden></p>
+      <h1 id="space-name">Loading...</h1>
+      <p class="space-meta" id="space-meta"></p>
+      <p class="space-desc" id="space-desc"></p>
+      <p class="form-error" id="space-error" role="alert" hidden></p>
+    </section>
+
+    <div id="space-body" hidden>
+
+      <!-- Notice board: everyone reads it, only reps post -->
+      <section class="notice-board" id="notice-board" aria-labelledby="notice-title">
+        <h2 id="notice-title">Notice board</h2>
+
+        <form id="notice-form" hidden>
+          <label for="notice-text" class="visually-hidden">New notice</label>
+          <textarea id="notice-text" rows="2" maxlength="1000" placeholder="Write a short announcement for the class"></textarea>
+          <p class="form-error" id="notice-error" role="alert" hidden></p>
+          <button type="submit" class="btn-primary notice-post">Post notice</button>
+        </form>
+
+        <ul class="notice-list" id="notice-list"></ul>
+        <p class="empty" id="notice-empty" hidden>No notices yet.</p>
+
+        <!-- Students and guests can write privately to the reps -->
+        <div id="message-area" hidden>
+          <button type="button" class="btn-secondary" id="message-open">Message the reps</button>
+          <button type="button" class="btn-secondary" id="my-messages-open">My messages <span class="badge" id="reply-badge" hidden></span></button>
+        </div>
+      </section>
+
+      <!-- Rep-only tools: shown only if the server says so -->
+      <div class="rep-tools" id="rep-tools" hidden>
+        <button type="button" class="btn-secondary" id="upload-btn">Upload a file</button>
+        <button type="button" class="btn-secondary" id="requests-btn">Join requests <span class="badge" id="requests-badge" hidden></span></button>
+        <button type="button" class="btn-secondary" id="inbox-btn">Messages <span class="badge" id="inbox-badge" hidden></span></button>
+        <button type="button" class="btn-secondary" id="class-btn">Class</button>
+        <button type="button" class="btn-secondary" id="guests-btn">Guests</button>
+        <button type="button" class="btn-secondary" id="visitors-btn" hidden>Visitors</button>
+        <button type="button" class="btn-secondary" id="copy-link-btn">Copy join link</button>
+      </div>
+
+      <!-- Anyone except the main rep may leave a class space -->
+      <div class="leave-area" id="leave-area" hidden>
+        <button type="button" class="btn-secondary" id="leave-btn">Leave this class</button>
+      </div>
+
+      <!-- Main rep only: delete the whole space -->
+      <div class="leave-area" id="delete-area" hidden>
+        <button type="button" class="btn-secondary" id="delete-btn">Delete this class</button>
+      </div>
+
+      <div class="tabs space-tabs" role="tablist" aria-label="Class sections">
+        <button type="button" class="tab is-active" role="tab" data-tab="slides" aria-selected="true">Slides</button>
+        <button type="button" class="tab" role="tab" data-tab="notes" aria-selected="false">Notes</button>
+        <button type="button" class="tab" role="tab" data-tab="video" aria-selected="false">Videos</button>
+        <button type="button" class="tab" role="tab" data-tab="mynotes" aria-selected="false" id="mynotes-tab" hidden>My notes</button>
+        <button type="button" class="tab" role="tab" data-tab="calendar" aria-selected="false">Calendar</button>
+      </div>
+
+      <div class="filters" id="file-filters">
+        <label for="search-box" class="visually-hidden">Search</label>
+        <input type="text" id="search-box" placeholder="Search by title">
+        <label for="week-filter" class="visually-hidden">Week</label>
+        <select id="week-filter">
+          <option value="">All weeks</option>
+        </select>
+      </div>
+
+      <section class="tab-panel" id="tab-panel" aria-live="polite">
+        <p class="empty">Files will appear here.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Calendar entry editor -->
+  <dialog id="entry-dialog" aria-labelledby="entry-dialog-title">
+    <form id="entry-form" novalidate>
+      <h2 id="entry-dialog-title">Add to the calendar</h2>
+      <input type="hidden" id="entry-id">
+
+      <label for="entry-title">Title</label>
+      <input type="text" id="entry-title" maxlength="160" required placeholder="e.g. Quiz on HTML">
+
+      <div class="two-col">
+        <div>
+          <label for="entry-type">Type</label>
+          <select id="entry-type">
+            <option value="quiz">Quiz</option>
+            <option value="assignment">Assignment</option>
+            <option value="exam">Exam</option>
+            <option value="study">Study session</option>
+            <option value="appointment">Appointment</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div id="entry-share-box" hidden>
+          <label for="entry-shared">Who sees it?</label>
+          <select id="entry-shared">
+            <option value="1">The whole class</option>
+            <option value="0">Only me</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <label for="entry-date">Date</label>
+          <input type="date" id="entry-date" required>
+        </div>
+        <div>
+          <label for="entry-time">Time <span class="optional">(optional)</span></label>
+          <input type="time" id="entry-time">
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <label for="entry-first">First reminder</label>
+          <select id="entry-first"></select>
+        </div>
+        <div>
+          <label for="entry-second">Second reminder</label>
+          <select id="entry-second"></select>
+        </div>
+      </div>
+
+      <label for="entry-desc">Details <span class="optional">(optional)</span></label>
+      <textarea id="entry-desc" rows="3" maxlength="500"></textarea>
+
+      <p class="form-error" id="entry-error" role="alert" hidden></p>
+      <div class="dialog-buttons">
+        <button type="button" class="btn-secondary" id="entry-cancel">Cancel</button>
+        <button type="submit" class="btn-primary" id="entry-save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Note editor: a pop-up box for writing or editing a note -->
+  <dialog id="note-dialog" aria-labelledby="note-dialog-title">
+    <form id="note-form" novalidate>
+      <h2 id="note-dialog-title">Write a note</h2>
+      <input type="hidden" id="note-id">
+
+      <label for="note-title">Title</label>
+      <input type="text" id="note-title" maxlength="160" required>
+
+      <div class="two-col">
+        <div>
+          <label for="note-week">Week <span class="optional">(optional)</span></label>
+          <select id="note-week"><option value="">No week</option></select>
+        </div>
+        <div>
+          <label for="note-file">About which file? <span class="optional">(optional)</span></label>
+          <select id="note-file"><option value="">Not linked to a file</option></select>
+        </div>
+      </div>
+
+      <label for="note-body">Your note</label>
+      <textarea id="note-body" rows="9" maxlength="20000" required></textarea>
+
+      <p class="form-error" id="note-error" role="alert" hidden></p>
+      <div class="dialog-buttons">
+        <button type="button" class="btn-secondary" id="note-cancel">Cancel</button>
+        <button type="submit" class="btn-primary" id="note-save">Save note</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Private message to the reps -->
+  <dialog id="message-dialog" aria-labelledby="message-dialog-title">
+    <form id="message-form" novalidate>
+      <h2 id="message-dialog-title">Message the reps</h2>
+      <p class="hint">Only the reps can read this. They will see your name and student ID.</p>
+      <label for="message-text" class="visually-hidden">Your message</label>
+      <textarea id="message-text" rows="6" maxlength="1000" required></textarea>
+      <p class="form-error" id="message-error" role="alert" hidden></p>
+      <div class="dialog-buttons">
+        <button type="button" class="btn-secondary" id="message-cancel">Cancel</button>
+        <button type="submit" class="btn-primary" id="message-send">Send</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- The sender's own messages, with the reps' replies -->
+  <dialog id="my-messages-dialog" aria-labelledby="my-messages-title">
+    <h2 id="my-messages-title">My messages</h2>
+    <ul class="request-list" id="my-messages-list"></ul>
+    <p class="empty" id="my-messages-empty" hidden>You have not sent any messages yet.</p>
+    <div class="dialog-buttons">
+      <button type="button" class="btn-secondary" id="my-messages-close">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Reps' inbox -->
+  <dialog id="inbox-dialog" aria-labelledby="inbox-title">
+    <h2 id="inbox-title">Messages from your class</h2>
+    <ul class="request-list" id="inbox-list"></ul>
+    <p class="empty" id="inbox-empty" hidden>No messages yet.</p>
+    <div class="dialog-buttons">
+      <button type="button" class="btn-secondary" id="inbox-close">Close</button>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    Having a problem? <a href="contact.html">Click here</a>
+  </footer>
+
+  <script src="js/reminders.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/space.js"></script>
+  <script src="js/back.js"></script>
+  <script src="js/logout.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusCue | Join a class</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page">
+
+  <header class="topbar">
+    <a class="topbar-brand" href="my-spaces.html">
+      <span class="mini-logo" aria-hidden="true"></span>
+      CampusCue
+    </a>
+  </header>
+
+  <main class="form-page">
+    <section class="card wide-card" aria-live="polite">
+      <p class="form-error" id="join-error" role="alert" hidden></p>
+
+      <div id="join-body" hidden>
+        <h1 id="join-name"></h1>
+        <p class="space-meta-dark" id="join-meta"></p>
+        <p id="join-rep"></p>
+        <p class="lead" id="join-desc"></p>
+
+        <!-- Shown when the person has not asked to join yet -->
+        <form id="join-form" novalidate hidden>
+          <p class="hint">Type your name and student ID exactly as they appear on your school records. Your course rep will check them.</p>
+
+          <label for="join-fullname">Full name</label>
+          <input type="text" id="join-fullname" maxlength="120" autocomplete="name" required>
+
+          <label for="join-studentid">Student ID</label>
+          <input type="text" id="join-studentid" maxlength="40" autocomplete="off" required>
+
+          <p class="form-error" id="join-form-error" role="alert" hidden></p>
+          <button type="submit" class="btn-primary">Ask to join</button>
+        </form>
+
+        <!-- Shown for the other statuses -->
+        <div id="join-status" class="status-box" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Having a problem? <a href="contact.html">Click here</a>
+  </footer>
+
+  <script src="js/join.js"></script>
+  <script src="js/back.js"></script>
+  <script src="js/logout.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusCue | Create account</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+
+  <div class="art" aria-hidden="true">
+    <img class="art-img art-book-1" src="img/notebook.png" alt="">
+    <img class="art-img art-book-2" src="img/books-colour.png" alt="">
+    <img class="art-img art-book-3" src="img/book-open.png" alt="">
+    <img class="art-img art-pencil-1" src="img/pencil.png" alt="">
+    <img class="art-img art-pencil-2" src="img/pen.png" alt="">
+    <span class="chalk chalk-1">E = mc&sup2;</span>
+    <span class="chalk chalk-2">a&sup2; + b&sup2; = c&sup2;</span>
+    <span class="chalk chalk-3">&#10003; Quiz Friday</span>
+  </div>
+
+  <main class="auth-layout">
+    <header class="brand">
+      <div class="logo"><img src="img/logo.png" alt="CampusCue logo"></div>
+      <h1>CampusCue</h1>
+      <p class="tagline">All your course materials in one place.</p>
+    </header>
+
+    <section class="card" aria-labelledby="signup-title">
+      <h2 id="signup-title">Create your account</h2>
+
+      <form id="signup-form" novalidate>
+        <label for="full-name">Full name</label>
+        <input type="text" id="full-name" name="full_name" autocomplete="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="new-password" minlength="8" required>
+        <p class="hint">At least 8 characters.</p>
+
+        <label for="confirm-password">Confirm password</label>
+        <input type="password" id="confirm-password" name="confirm_password" autocomplete="new-password" required>
+
+        <p class="form-error" id="signup-error" role="alert" hidden></p>
+
+        <button type="submit" class="btn-primary">Create account</button>
+      </form>
+
+      <p class="switch">Already have an account? <a href="login.html">Log in</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Having a problem? <a href="contact.html">Click here</a>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/back.js"></script>
+</body>
+</html>
